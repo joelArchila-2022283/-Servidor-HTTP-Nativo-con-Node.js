@@ -1,6 +1,7 @@
 import { IncomingMessage, ServerResponse } from 'http';
 import { ProductosController } from '../controllers/productosController';
 import { parseRequestBody } from '../utils/bodyParser';
+import { Producto } from '../models/producto.model';
 
 export const handleProductosRoutes = async (
   req: IncomingMessage,
@@ -11,6 +12,7 @@ export const handleProductosRoutes = async (
   
   // GET /productos
   if (urlPath === '/productos' && method === 'GET') {
+
     const result = ProductosController.getAll();
     res.writeHead(result.status);
     res.end(JSON.stringify(result.data));
@@ -19,6 +21,7 @@ export const handleProductosRoutes = async (
 
   // GET /productos/:id
   if (urlPath.startsWith('/productos/') && method === 'GET') {
+    
     const id = urlPath.split('/')[2];
     const result = ProductosController.getById(id);
     res.writeHead(result.status);
@@ -29,15 +32,20 @@ export const handleProductosRoutes = async (
   // POST /productos
   if (urlPath === '/productos' && method === 'POST') {
     try {
-      const body = await parseRequestBody(req);
+
+      const body = await parseRequestBody<Partial<Producto>>(req);
       const result = ProductosController.create(body);
       res.writeHead(result.status);
       res.end(JSON.stringify(result.data));
+
     } catch (error: any) {
+
       if (error.message === 'JSON_INVALIDO') {
         res.writeHead(400);
         res.end(JSON.stringify({ error: 'Formato JSON inválido' }));
+
       } else {
+
         res.writeHead(500);
         res.end(JSON.stringify({ error: 'Error interno del servidor' }));
       }
@@ -49,15 +57,21 @@ export const handleProductosRoutes = async (
   if (urlPath.startsWith('/productos/') && method === 'PUT') {
     const id = urlPath.split('/')[2];
     try {
-      const body = await parseRequestBody(req);
+
+      const body = await parseRequestBody<Partial<Producto>>(req);
       const result = ProductosController.update(id, body);
       res.writeHead(result.status);
       res.end(JSON.stringify(result.data));
+
     } catch (error: any) {
+
       if (error.message === 'JSON_INVALIDO') {
+
         res.writeHead(400);
         res.end(JSON.stringify({ error: 'Formato JSON inválido' }));
+
       } else {
+        
         res.writeHead(500);
         res.end(JSON.stringify({ error: 'Error interno del servidor' }));
       }
@@ -74,5 +88,5 @@ export const handleProductosRoutes = async (
     return true;
   }
 
-  return false; // Retorna false si ninguna ruta coincidió
+  return false;
 };
