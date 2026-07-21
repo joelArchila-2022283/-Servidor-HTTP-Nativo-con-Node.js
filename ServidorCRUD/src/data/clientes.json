@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Joel",
+    "apellido": "Archila",
+    "correo": "joel.archila@email.com",
+    "telefono": "55551234",
+    "direccion": "Ciudad de Guatemala",
+    "estado": true
+  },
+  {
+    "id": 2,
+    "nombre": "Francisco",
+    "apellido": "Dávila",
+    "correo": "francisco.davila@email.com",
+    "telefono": "55555678",
+    "direccion": "Antigua Guatemala",
+    "estado": true
+  }
+]
